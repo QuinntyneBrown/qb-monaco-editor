@@ -6,5 +6,31 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "monaco-editor": {
+      "projectType": "library",
+      "root": "projects/monaco-editor",
+      "sourceRoot": "projects/monaco-editor/src",
+      "prefix": "qb",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/monaco-editor/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/monaco-editor/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/monaco-editor/tsconfig.spec.json"
+          }
+        }
+      }
+    }
   }
 }
